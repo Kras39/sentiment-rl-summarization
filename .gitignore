@@ -1,0 +1,35 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.installed.cfg
+
+# Virtual environments
+.env
+.venv
+Sentiment_rl_env/
+env/
+venv/
+
+# Project data and models (NEVER commit these)
+data/
+models/
+results/
+logs/
+*.pth
+*.bin
+*.safetensors
+*.checkpoint
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

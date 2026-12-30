@@ -1,0 +1,36 @@
+model:
+  base: "google/mt5-base"        # 580M params (Section 3.1)
+  adapters: true                 # Language-specific adapters (Section 3.3)
+  max_length: 512                # Section 3.4
+  vocab_size: 250000             # SentencePiece vocabulary
+
+training:
+  phase1_sft:                    # Supervised Fine-Tuning
+    batch_size: 32               # Увеличено с 16 (достаточно VRAM)
+    learning_rate: 3e-5          # AdamW optimizer
+    warmup_steps: 10000
+    patience: 3                  # Early stopping
+    epochs: 10
+    datasets: ["mlsum_de", "mlsum_es"]
+  
+  phase2_rl:                     # PPO Fine-Tuning
+    algorithm: "PPO"
+    kl_beta: 0.1                 # KL divergence penalty
+    lambda_gae: 0.95             # Advantage estimation
+    gradient_clip: 1.0           # Norm clipping
+    reward_norm: true            # N(μR, σ²R) normalization
+    reward_weights:              # Composite reward (Eq. 1)
+      sentiment: 0.4
+      content: 0.3
+      fluency: 0.2
+      diversity: 0.1
+
+hardware:
+  gpus: 2                        # 2× MI210
+  mixed_precision: "bf16"        # Native support on CDNA2
+  gradient_accumulation: 2
+
+evaluation:
+  metrics: ["rouge-L", "bertscore", "sent_f1"]
+  languages: ["de", "es", "fi", "hu", "nah"]
+  human_eval_kappa: 0.79         # Cohen's κ target

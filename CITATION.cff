@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Rewarding Sentiment Consistency: RL for Multilingual Summarization"
+version: 1.0.0
+date-released: 2025-11-15
+url: "https://github.com/mkrasitskii2023/sentiment-rl-summarization"
+repository-code: "https://github.com/mkrasitskii2023/sentiment-rl-summarization"
+authors:
+  - family-names: Krasitskii
+    given-names: Mikhail
+    orcid: https://orcid.org/YOUR_ORCID
+    affiliation: "Instituto Politécnico Nacional (IPN), CIC, Mexico City"
+  - family-names: Kolesnikova
+    given-names: Olga
+    orcid: https://orcid.org/YOUR_ORCID
+    affiliation: "Instituto Politécnico Nacional (IPN), CIC, Mexico City"
+  - family-names: Chanona Hernandez
+    given-names: Liliana
+    orcid: https://orcid.org/YOUR_ORCID
+    affiliation: "Instituto Politécnico Nacional (IPN), ESIME, Mexico City"
+  - family-names: Sidorov
+    given-names: Grigori
+    orcid: https://orcid.org/YOUR_ORCID
+    affiliation: "Instituto Politécnico Nacional (IPN), CIC, Mexico City"
+  - family-names: Gelbukh
+    given-names: Alexander
+    orcid: https://orcid.org/YOUR_ORCID
+    affiliation: "Instituto Politécnico Nacional (IPN), CIC, Mexico City"
+license: MIT
+keywords:
+  - multilingual summarization
+  - sentiment preservation
+  - reinforcement learning
+  - morphological complexity
+  - mT5
+  - ROCm
+abstract: "Reinforcement learning framework with composite reward function for sentiment-preserving multilingual text summarization. Achieves 12–15% improvement in sentiment preservation and 34% error reduction for morphologically complex languages like Finnish."
+references:
+  - type: conference-paper
+    title: "Rewarding Sentiment Consistency: Reinforcement Learning for Multilingual Summarization"
+    authors:
+      - family-names: Krasitskii
+        given-names: Mikhail
+      - family-names: Kolesnikova
+        given-names: Olga
+      - family-names: Chanona Hernandez
+        given-names: Liliana
+      - family-names: Sidorov
+        given-names: Grigori
+      - family-names: Gelbukh
+        given-names: Alexander
+    year: 2025
+    book-title: "Advances in Soft Computing: MICAI 2025"
+    publisher: Springer
+    series: LNAI
+    volume: 16222
+    pages: 16-27
+    doi: 10.1007/978-3-032-09044-7_2
